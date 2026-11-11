@@ -2,6 +2,9 @@ import { useState } from 'react';
 import { projects } from '../data/portfolioData';
 
 const showcaseIds = [
+  'telecom-churn',
+  'banking-analytics',
+  'zepto-inventory',
   'customer-behaviour',
   'hospital-er',
   'sales-performance',
@@ -54,6 +57,14 @@ export default function DashboardShowcase() {
                       alt={`${project.title} dashboard`}
                       className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                       loading="lazy"
+                      onError={(e) => {
+                        const target = e.currentTarget;
+                        target.style.display = 'none';
+                        const placeholder = target.parentElement;
+                        if (placeholder) {
+                          placeholder.innerHTML = `<div style="height:100%;display:flex;align-items:center;justify-content:center;background:var(--bg-secondary);color:var(--text-muted);font-size:0.75rem;">${project.title}</div>`;
+                        }
+                      }}
                     />
                   </div>
                 </button>

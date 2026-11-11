@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { personalInfo } from '../data/portfolioData';
 
 interface NavbarProps {
   theme: 'dark' | 'light';
@@ -119,6 +120,19 @@ export default function Navbar({ theme, toggleTheme }: NavbarProps) {
                 </svg>
               )}
             </button>
+            {/* Resume Button */}
+            <a
+              href={personalInfo.resumePath}
+              download
+              className="ml-2 px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors"
+              style={{
+                background: 'var(--accent)',
+                color: '#0a0f1e',
+              }}
+              aria-label="Download Resume"
+            >
+              Resume
+            </a>
           </div>
 
           {/* Mobile Controls */}

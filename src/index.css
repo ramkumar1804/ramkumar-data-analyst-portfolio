@@ -261,3 +261,43 @@ body {
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
+
+/* ===== PRINT STYLESHEET ===== */
+@media print {
+  nav,
+  footer,
+  [aria-label="Back to top"],
+  .modal-overlay,
+  .btn-primary,
+  .btn-secondary,
+  button {
+    display: none !important;
+  }
+
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  section {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  h2, h3, h4 {
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+  /* Append hrefs after external links */
+  a[href^="http"]::after {
+    content: ' (' attr(href) ')';
+    font-size: 0.75rem;
+    color: #555;
+  }
+
+  body {
+    color: #000 !important;
+    background: #fff !important;
+  }
+}

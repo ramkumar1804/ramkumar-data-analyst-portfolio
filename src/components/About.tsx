@@ -19,22 +19,6 @@ export default function About() {
             >
               {personalInfo.aboutText}
             </p>
-            <p
-              className="text-base leading-relaxed"
-              style={{ color: 'var(--text-secondary)' }}
-            >
-              Building practical analytics solutions through data cleaning, exploratory
-              analysis, SQL, KPI development, dashboarding, customer analytics, and
-              business recommendations.
-            </p>
-            <p
-              className="text-base leading-relaxed"
-              style={{ color: 'var(--text-secondary)' }}
-            >
-              I'm actively seeking <strong style={{ color: 'var(--text-primary)' }}>Data Analyst</strong> and{' '}
-              <strong style={{ color: 'var(--text-primary)' }}>Business Analyst</strong> opportunities
-              where I can apply my analytical skills to solve real business problems.
-            </p>
           </div>
 
           <div className="md:col-span-2">

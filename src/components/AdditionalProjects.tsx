@@ -49,6 +49,26 @@ export default function AdditionalProjects() {
           ))}
         </div>
 
+        {/* Project count + Reset */}
+        <div className="flex items-center justify-between mb-4">
+          <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
+            Showing {filtered.length} of {additionalProjects.length} projects
+          </p>
+          {activeFilter !== 'all' && (
+            <button
+              onClick={() => setActiveFilter('all')}
+              className="text-xs font-medium px-3 py-1.5 rounded-full transition-colors"
+              style={{
+                background: 'var(--bg-card)',
+                color: 'var(--accent)',
+                border: '1px solid var(--accent)',
+              }}
+            >
+              Reset filter
+            </button>
+          )}
+        </div>
+
         {/* Project Grid */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {filtered.map((project) => (
@@ -63,6 +83,14 @@ export default function AdditionalProjects() {
                     alt={`${project.title} screenshot`}
                     className="w-full h-full object-cover object-top"
                     loading="lazy"
+                    onError={(e) => {
+                      const target = e.currentTarget;
+                      target.style.display = 'none';
+                      const placeholder = target.parentElement;
+                      if (placeholder) {
+                        placeholder.innerHTML = `<div style="height:100%;display:flex;align-items:center;justify-content:center;background:var(--bg-secondary);color:var(--text-muted);font-size:0.75rem;">${project.title}</div>`;
+                      }
+                    }}
                   />
                 </div>
               )}

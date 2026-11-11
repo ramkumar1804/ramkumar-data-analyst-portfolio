@@ -1,3 +1,5 @@
+import { personalInfo } from '../data/portfolioData';
+
 export default function ResumeSection() {
   return (
     <section
@@ -16,7 +18,7 @@ export default function ResumeSection() {
         </p>
         <div className="flex flex-wrap items-center justify-center gap-4">
           <a
-            href="/assets/resume/RESUME_RAMKUMAR_SHARMA.pdf"
+            href={personalInfo.resumePath}
             download
             className="btn-primary"
           >
@@ -28,7 +30,7 @@ export default function ResumeSection() {
             Download Resume
           </a>
           <a
-            href="/assets/resume/RESUME_RAMKUMAR_SHARMA.pdf"
+            href={personalInfo.resumePath}
             target="_blank"
             rel="noopener noreferrer"
             className="btn-secondary"

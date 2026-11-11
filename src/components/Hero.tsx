@@ -1,12 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { personalInfo } from '../data/portfolioData';
 
 export default function Hero() {
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    setIsVisible(true);
-  }, []);
+  const [isVisible] = useState(true);
 
   return (
     <section
@@ -100,7 +96,7 @@ export default function Hero() {
             View My Projects
           </a>
           <a
-            href="/assets/resume/RESUME_RAMKUMAR_SHARMA.pdf"
+            href={personalInfo.resumePath}
             download
             className="btn-secondary"
           >

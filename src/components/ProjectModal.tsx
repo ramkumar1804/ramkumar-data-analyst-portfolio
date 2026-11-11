@@ -77,6 +77,14 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
               src={project.screenshot}
               alt={`${project.title} screenshot`}
               className="w-full object-cover"
+              onError={(e) => {
+                const target = e.currentTarget;
+                target.style.display = 'none';
+                const placeholder = target.parentElement;
+                if (placeholder) {
+                  placeholder.innerHTML = `<div style="padding:2rem;text-align:center;background:var(--bg-secondary);color:var(--text-muted);font-size:0.75rem;">${project.title}</div>`;
+                }
+              }}
             />
           </div>
         )}

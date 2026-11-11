@@ -1,4 +1,4 @@
-import { education } from '../data/portfolioData';
+import { education, heroStats } from '../data/portfolioData';
 
 const snapshotItems = [
   { label: 'Degree', value: 'B.Tech Information Technology' },
@@ -7,13 +7,6 @@ const snapshotItems = [
   { label: 'Recent Semester CGPA', value: education.recentCGPA },
   { label: 'Honours CGPA', value: education.honoursCGPA },
   { label: 'Core Stack', value: 'Python • SQL • Power BI • Excel' },
-];
-
-const projectMetrics = [
-  { value: '3,900+', label: 'Customer Transactions Analyzed' },
-  { value: '9,000+', label: 'Emergency Room Records Analyzed' },
-  { value: '47', label: 'SQL Business Analyses' },
-  { value: '14+', label: 'Analytics Projects' },
 ];
 
 export default function RecruiterSnapshot() {
@@ -50,11 +43,11 @@ export default function RecruiterSnapshot() {
             className="pt-6"
             style={{ borderTop: '1px solid var(--border)' }}
           >
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-6">
-              {projectMetrics.map((metric) => (
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6">
+              {heroStats.map((metric) => (
                 <div key={metric.label} className="text-center">
                   <p
-                    className="text-2xl sm:text-3xl font-bold mb-1"
+                    className="text-2xl sm:text-3xl font-bold mb-1 break-words"
                     style={{ color: 'var(--accent)' }}
                   >
                     {metric.value}
