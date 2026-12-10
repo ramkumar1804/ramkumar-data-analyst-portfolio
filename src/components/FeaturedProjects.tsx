@@ -34,20 +34,9 @@ export default function FeaturedProjects({ onSelectProject }: FeaturedProjectsPr
             <button
               key={cat.id}
               onClick={() => setActiveFilter(cat.id)}
-              className="px-4 py-2 text-sm font-medium rounded-full transition-all duration-200"
-              style={{
-                background:
-                  activeFilter === cat.id
-                    ? 'var(--accent)'
-                    : 'var(--bg-card)',
-                color:
-                  activeFilter === cat.id
-                    ? '#0a0f1e'
-                    : 'var(--text-secondary)',
-                border: `1px solid ${
-                  activeFilter === cat.id ? 'var(--accent)' : 'var(--border)'
-                }`,
-              }}
+              className={`px-4 py-2 text-sm font-medium rounded-full transition-all duration-200 filter-pill ${
+                activeFilter === cat.id ? 'filter-pill--active' : ''
+              }`}
             >
               {cat.label}
             </button>
@@ -57,12 +46,11 @@ export default function FeaturedProjects({ onSelectProject }: FeaturedProjectsPr
         {/* Flagship Cards */}
         <div className="grid md:grid-cols-2 gap-6">
           {filteredFlagship.map((project) => (
-            <div key={project.id} className="card overflow-hidden">
+            <div key={project.id} className="card overflow-hidden flagship-card">
               {/* Screenshot */}
               {project.screenshot && (
                 <div
-                  className="h-48 sm:h-56 overflow-hidden"
-                  style={{ borderBottom: '1px solid var(--border)' }}
+                  className="h-48 sm:h-56 overflow-hidden project-media-frame"
                 >
                   <img
                     src={project.screenshot}
@@ -85,11 +73,7 @@ export default function FeaturedProjects({ onSelectProject }: FeaturedProjectsPr
                 {/* Flagship badge */}
                 <div className="flex items-center gap-2 mb-3">
                   <span
-                    className="text-xs font-semibold uppercase tracking-wider px-2 py-1 rounded"
-                    style={{
-                      background: 'rgba(34, 211, 238, 0.15)',
-                      color: 'var(--accent)',
-                    }}
+                    className="text-xs font-semibold uppercase tracking-wider px-2 py-1 rounded flagship-badge"
                   >
                     Flagship Project
                   </span>
@@ -121,23 +105,17 @@ export default function FeaturedProjects({ onSelectProject }: FeaturedProjectsPr
                 {project.pipeline && (
                   <div className="mb-4">
                     <div
-                      className="flex items-center flex-wrap gap-1 p-2.5 rounded-lg"
-                      style={{ background: 'var(--bg-secondary)' }}
+                      className="flex items-center flex-wrap gap-1 p-2.5 rounded-lg pipeline-box"
                     >
                       {project.pipeline.map((step, i) => (
                         <span key={i} className="flex items-center gap-1">
                           <span
-                            className="text-xs font-medium px-2 py-0.5 rounded"
-                            style={{
-                              background: 'var(--bg-card)',
-                              color: 'var(--text-primary)',
-                              border: '1px solid var(--border)',
-                            }}
+                            className="text-xs font-medium px-2 py-0.5 rounded pipeline-step"
                           >
                             {step}
                           </span>
                           {i < project.pipeline!.length - 1 && (
-                            <span className="text-xs" style={{ color: 'var(--accent)' }}>→</span>
+                            <span className="text-xs pipeline-arrow">→</span>
                           )}
                         </span>
                       ))}
@@ -158,11 +136,7 @@ export default function FeaturedProjects({ onSelectProject }: FeaturedProjectsPr
                       {project.businessAreas.map((area) => (
                         <span
                           key={area}
-                          className="text-xs px-2 py-1 rounded"
-                          style={{
-                            background: 'var(--bg-secondary)',
-                            color: 'var(--text-secondary)',
-                          }}
+                          className="text-xs px-2 py-1 rounded focus-tag"
                         >
                           {area}
                         </span>
@@ -178,12 +152,10 @@ export default function FeaturedProjects({ onSelectProject }: FeaturedProjectsPr
                       ([key, value]) => (
                         <div
                           key={key}
-                          className="text-center px-3 py-2 rounded-lg"
-                          style={{ background: 'var(--bg-secondary)' }}
+                          className="text-center px-3 py-2 rounded-lg kpi-tile"
                         >
                           <p
-                            className="text-lg font-bold"
-                            style={{ color: 'var(--accent)' }}
+                            className="text-lg font-bold kpi-value"
                           >
                             {value}
                           </p>
@@ -254,12 +226,11 @@ export default function FeaturedProjects({ onSelectProject }: FeaturedProjectsPr
               {archivedStudies.map((project) => (
                 <div
                   key={project.id}
-                  className="card overflow-hidden opacity-80"
+                  className="card overflow-hidden opacity-80 archived-card"
                 >
                   {project.screenshot && (
                     <div
-                      className="h-36 overflow-hidden"
-                      style={{ borderBottom: '1px solid var(--border)' }}
+                      className="h-36 overflow-hidden project-media-frame"
                     >
                       <img
                         src={project.screenshot}

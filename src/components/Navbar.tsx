@@ -47,15 +47,11 @@ export default function Navbar({ theme, toggleTheme }: NavbarProps) {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 site-nav ${
         isScrolled
-          ? 'shadow-lg backdrop-blur-md'
+          ? 'shadow-lg backdrop-blur-md site-nav--scrolled'
           : ''
-      }`}
-      style={{
-        backgroundColor: isScrolled ? 'color-mix(in srgb, var(--bg-primary) 90%, transparent)' : 'transparent',
-        borderBottom: isScrolled ? '1px solid var(--border)' : 'none',
-      }}
+      } ${isOpen ? 'site-nav--menu-open' : ''}`}
       role="navigation"
       aria-label="Main navigation"
     >
@@ -64,8 +60,7 @@ export default function Navbar({ theme, toggleTheme }: NavbarProps) {
           {/* Logo */}
           <a
             href="#home"
-            className="text-xl font-bold tracking-tight"
-            style={{ color: 'var(--accent)' }}
+            className="text-xl font-bold tracking-tight site-nav-logo"
             aria-label="Ramkumar Sharma - Home"
           >
             RS
@@ -77,27 +72,11 @@ export default function Navbar({ theme, toggleTheme }: NavbarProps) {
               <a
                 key={link.href}
                 href={link.href}
-                className={`px-3 py-2 text-sm font-medium rounded-lg transition-colors ${
+                className={`px-3 py-2 text-sm font-medium rounded-lg transition-colors site-nav-link ${
                   activeSection === link.href.slice(1)
-                    ? 'font-semibold'
+                    ? 'font-semibold site-nav-link--active'
                     : ''
                 }`}
-                style={{
-                  color:
-                    activeSection === link.href.slice(1)
-                      ? 'var(--accent)'
-                      : 'var(--text-secondary)',
-                }}
-                onMouseEnter={(e) => {
-                  if (activeSection !== link.href.slice(1)) {
-                    (e.target as HTMLElement).style.color = 'var(--text-primary)';
-                  }
-                }}
-                onMouseLeave={(e) => {
-                  if (activeSection !== link.href.slice(1)) {
-                    (e.target as HTMLElement).style.color = 'var(--text-secondary)';
-                  }
-                }}
               >
                 {link.label}
               </a>
@@ -105,8 +84,7 @@ export default function Navbar({ theme, toggleTheme }: NavbarProps) {
             {/* Theme Toggle */}
             <button
               onClick={toggleTheme}
-              className="ml-3 p-2 rounded-lg transition-colors"
-              style={{ color: 'var(--text-secondary)' }}
+              className="ml-3 p-2 rounded-lg transition-colors site-nav-toggle"
               aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
             >
               {theme === 'dark' ? (
@@ -124,11 +102,7 @@ export default function Navbar({ theme, toggleTheme }: NavbarProps) {
             <a
               href={personalInfo.resumePath}
               download
-              className="ml-2 px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors"
-              style={{
-                background: 'var(--accent)',
-                color: '#0a0f1e',
-              }}
+              className="ml-2 px-3 py-1.5 text-xs font-semibold rounded-lg transition-all site-nav-resume"
               aria-label="Download Resume"
             >
               Resume
@@ -139,8 +113,7 @@ export default function Navbar({ theme, toggleTheme }: NavbarProps) {
           <div className="flex items-center gap-2 md:hidden">
             <button
               onClick={toggleTheme}
-              className="p-2 rounded-lg"
-              style={{ color: 'var(--text-secondary)' }}
+              className="p-2 rounded-lg transition-colors site-nav-toggle"
               aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
             >
               {theme === 'dark' ? (
@@ -156,8 +129,7 @@ export default function Navbar({ theme, toggleTheme }: NavbarProps) {
             </button>
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="p-2 rounded-lg"
-              style={{ color: 'var(--text-secondary)' }}
+              className="p-2 rounded-lg transition-colors site-nav-toggle"
               aria-label="Toggle navigation menu"
               aria-expanded={isOpen}
             >
@@ -177,8 +149,7 @@ export default function Navbar({ theme, toggleTheme }: NavbarProps) {
         {/* Mobile Menu */}
         {isOpen && (
           <div
-            className="md:hidden pb-4 border-t"
-            style={{ borderColor: 'var(--border)' }}
+            className="md:hidden pb-4 border-t site-nav-mobile-menu"
           >
             <div className="flex flex-col gap-1 pt-3">
               {navLinks.map((link) => (
@@ -186,13 +157,11 @@ export default function Navbar({ theme, toggleTheme }: NavbarProps) {
                   key={link.href}
                   href={link.href}
                   onClick={handleLinkClick}
-                  className="px-3 py-2 text-sm font-medium rounded-lg transition-colors"
-                  style={{
-                    color:
-                      activeSection === link.href.slice(1)
-                        ? 'var(--accent)'
-                        : 'var(--text-secondary)',
-                  }}
+                  className={`px-3 py-2 text-sm font-medium rounded-lg transition-colors site-nav-link ${
+                    activeSection === link.href.slice(1)
+                      ? 'font-semibold site-nav-link--active'
+                      : ''
+                  }`}
                 >
                   {link.label}
                 </a>

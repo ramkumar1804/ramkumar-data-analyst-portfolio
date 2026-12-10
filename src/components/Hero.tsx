@@ -7,12 +7,12 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="min-h-[90vh] flex items-center justify-center px-4 sm:px-6 lg:px-8 pt-16 relative overflow-hidden"
+      className="min-h-[90vh] flex items-center justify-center px-4 sm:px-6 lg:px-8 pt-16 relative overflow-hidden hero-section"
     >
       {/* Subtle background pattern */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
         <svg
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.03]"
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.03] hero-grid"
           width="800"
           height="800"
           viewBox="0 0 800 800"
@@ -43,19 +43,17 @@ export default function Hero() {
         }`}
       >
         <p
-          className="text-sm font-semibold tracking-[0.2em] uppercase mb-4"
-          style={{ color: 'var(--accent)' }}
+          className="text-sm font-semibold tracking-[0.2em] uppercase mb-4 hero-eyebrow"
         >
           Hello, I'm
         </p>
 
-        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold mb-4 leading-tight">
+        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold mb-4 leading-tight hero-name">
           {personalInfo.name}
         </h1>
 
         <p
-          className="text-lg sm:text-xl md:text-2xl font-medium mb-6"
-          style={{ color: 'var(--accent)' }}
+          className="text-lg sm:text-xl md:text-2xl font-medium mb-6 hero-role"
         >
           {personalInfo.title}
         </p>
@@ -76,11 +74,7 @@ export default function Hero() {
           {['Python', 'SQL', 'Power BI', 'Excel'].map((tech) => (
             <span
               key={tech}
-              className="text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-full"
-              style={{
-                border: '1px solid var(--accent)',
-                color: 'var(--accent)',
-              }}
+              className="text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-full hero-chip"
             >
               {tech}
             </span>
@@ -114,8 +108,7 @@ export default function Hero() {
             href={personalInfo.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="p-3 rounded-lg transition-all duration-200 hover:scale-110"
-            style={{ color: 'var(--text-secondary)', background: 'var(--bg-card)' }}
+            className="p-3 rounded-lg transition-all duration-200 hover:scale-110 hero-social-btn"
             aria-label="GitHub Profile"
           >
             <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
@@ -126,8 +119,7 @@ export default function Hero() {
             href={personalInfo.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="p-3 rounded-lg transition-all duration-200 hover:scale-110"
-            style={{ color: 'var(--text-secondary)', background: 'var(--bg-card)' }}
+            className="p-3 rounded-lg transition-all duration-200 hover:scale-110 hero-social-btn"
             aria-label="LinkedIn Profile"
           >
             <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">

@@ -39,8 +39,7 @@ export default function WhatIBring() {
           {whatIBringItems.map((item) => (
             <div key={item.title} className="card p-5 text-center">
               <div
-                className="w-12 h-12 rounded-xl mx-auto mb-4 flex items-center justify-center"
-                style={{ background: 'rgba(34, 211, 238, 0.1)', color: 'var(--accent)' }}
+                className="w-12 h-12 rounded-xl mx-auto mb-4 flex items-center justify-center icon-box"
               >
                 {icons[item.title]}
               </div>

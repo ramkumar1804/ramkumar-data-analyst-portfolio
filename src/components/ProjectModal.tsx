@@ -39,11 +39,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
           <div>
             {project.isFlagship && (
               <span
-                className="text-xs font-semibold uppercase tracking-wider px-2 py-1 rounded mb-2 inline-block"
-                style={{
-                  background: 'rgba(34, 211, 238, 0.15)',
-                  color: 'var(--accent)',
-                }}
+                className="text-xs font-semibold uppercase tracking-wider px-2 py-1 rounded mb-2 inline-block flagship-badge"
               >
                 Flagship Project
               </span>
@@ -93,23 +89,17 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
         {project.pipeline && project.pipeline.length > 0 && (
           <div className="mb-6">
             <div
-              className="flex items-center flex-wrap gap-1.5 p-3 rounded-lg"
-              style={{ background: 'var(--bg-secondary)' }}
+              className="flex items-center flex-wrap gap-1.5 p-3 rounded-lg pipeline-box"
             >
               {project.pipeline.map((step, i) => (
                 <span key={i} className="flex items-center gap-1.5">
                   <span
-                    className="text-xs font-medium px-2.5 py-1 rounded"
-                    style={{
-                      background: 'var(--bg-card)',
-                      color: 'var(--text-primary)',
-                      border: '1px solid var(--border)',
-                    }}
+                    className="text-xs font-medium px-2.5 py-1 rounded pipeline-step"
                   >
                     {step}
                   </span>
                   {i < project.pipeline!.length - 1 && (
-                    <span className="text-xs" style={{ color: 'var(--accent)' }}>→</span>
+                    <span className="text-xs pipeline-arrow">→</span>
                   )}
                 </span>
               ))}
@@ -129,8 +119,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
         {/* Project Overview */}
         <div className="mb-5">
           <h3
-            className="text-sm font-semibold uppercase tracking-wider mb-2"
-            style={{ color: 'var(--accent)' }}
+            className="text-sm font-semibold uppercase tracking-wider mb-2 accent-text"
           >
             Project Overview
           </h3>
@@ -146,8 +135,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
         {project.businessProblem && (
           <div className="mb-5">
             <h3
-              className="text-sm font-semibold uppercase tracking-wider mb-2"
-              style={{ color: 'var(--accent)' }}
+              className="text-sm font-semibold uppercase tracking-wider mb-2 accent-text"
             >
               Business Problem
             </h3>
@@ -164,8 +152,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
         {project.dataContext && (
           <div className="mb-5">
             <h3
-              className="text-sm font-semibold uppercase tracking-wider mb-2"
-              style={{ color: 'var(--accent)' }}
+              className="text-sm font-semibold uppercase tracking-wider mb-2 accent-text"
             >
               Data / Context
             </h3>
@@ -182,8 +169,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
         {project.verifiedMetrics && (
           <div className="mb-5">
             <h3
-              className="text-sm font-semibold uppercase tracking-wider mb-3"
-              style={{ color: 'var(--accent)' }}
+              className="text-sm font-semibold uppercase tracking-wider mb-3 accent-text"
             >
               Key Metrics
             </h3>
@@ -191,10 +177,9 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
               {Object.entries(project.verifiedMetrics).map(([key, value]) => (
                 <div
                   key={key}
-                  className="text-center px-4 py-3 rounded-lg"
-                  style={{ background: 'var(--bg-secondary)' }}
+                  className="text-center px-4 py-3 rounded-lg kpi-tile"
                 >
-                  <p className="text-xl font-bold" style={{ color: 'var(--accent)' }}>
+                  <p className="text-xl font-bold kpi-value">
                     {value}
                   </p>
                   <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
@@ -210,8 +195,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
         {project.workPerformed && (
           <div className="mb-5">
             <h3
-              className="text-sm font-semibold uppercase tracking-wider mb-3"
-              style={{ color: 'var(--accent)' }}
+              className="text-sm font-semibold uppercase tracking-wider mb-3 accent-text"
             >
               Analytical Approach
             </h3>
@@ -223,8 +207,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                   style={{ color: 'var(--text-secondary)' }}
                 >
                   <span
-                    className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0"
-                    style={{ background: 'var(--accent)' }}
+                    className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0 bi-dot"
                   />
                   {item}
                 </li>
@@ -237,8 +220,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
         {project.keyInsights && project.keyInsights.length > 0 && (
           <div className="mb-5">
             <h3
-              className="text-sm font-semibold uppercase tracking-wider mb-3"
-              style={{ color: 'var(--accent)' }}
+              className="text-sm font-semibold uppercase tracking-wider mb-3 accent-text"
             >
               Key Insights
             </h3>
@@ -250,8 +232,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                   style={{ color: 'var(--text-secondary)' }}
                 >
                   <span
-                    className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0"
-                    style={{ background: 'var(--accent)' }}
+                    className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0 bi-dot"
                   />
                   {insight}
                 </li>
@@ -264,8 +245,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
         {project.businessRecommendations && project.businessRecommendations.length > 0 && (
           <div className="mb-5">
             <h3
-              className="text-sm font-semibold uppercase tracking-wider mb-3"
-              style={{ color: 'var(--accent)' }}
+              className="text-sm font-semibold uppercase tracking-wider mb-3 accent-text"
             >
               Business Recommendations
             </h3>
@@ -277,8 +257,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                   style={{ color: 'var(--text-secondary)' }}
                 >
                   <span
-                    className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0"
-                    style={{ background: 'var(--accent)' }}
+                    className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0 bi-dot"
                   />
                   {rec}
                 </li>
@@ -291,8 +270,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
         {project.businessAreas && (
           <div className="mb-5">
             <h3
-              className="text-sm font-semibold uppercase tracking-wider mb-2"
-              style={{ color: 'var(--accent)' }}
+              className="text-sm font-semibold uppercase tracking-wider mb-2 accent-text"
             >
               Business Focus Areas
             </h3>
@@ -300,10 +278,8 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
               {project.businessAreas.map((area) => (
                 <span
                   key={area}
-                  className="text-xs px-2.5 py-1 rounded-full"
+                  className="text-xs px-2.5 py-1 rounded-full focus-tag"
                   style={{
-                    background: 'var(--bg-secondary)',
-                    color: 'var(--text-secondary)',
                     border: '1px solid var(--border)',
                   }}
                 >
@@ -318,8 +294,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
         {project.sqlConcepts && (
           <div className="mb-5">
             <h3
-              className="text-sm font-semibold uppercase tracking-wider mb-2"
-              style={{ color: 'var(--accent)' }}
+              className="text-sm font-semibold uppercase tracking-wider mb-2 accent-text"
             >
               SQL Techniques Used
             </h3>
@@ -349,8 +324,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
         {project.dashboardThemes && (
           <div className="mb-5">
             <h3
-              className="text-sm font-semibold uppercase tracking-wider mb-2"
-              style={{ color: 'var(--accent)' }}
+              className="text-sm font-semibold uppercase tracking-wider mb-2 accent-text"
             >
               Dashboard Themes
             </h3>
@@ -358,10 +332,8 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
               {project.dashboardThemes.map((theme) => (
                 <span
                   key={theme}
-                  className="text-xs px-2.5 py-1 rounded-full"
+                  className="text-xs px-2.5 py-1 rounded-full focus-tag"
                   style={{
-                    background: 'var(--bg-secondary)',
-                    color: 'var(--text-secondary)',
                     border: '1px solid var(--border)',
                   }}
                 >

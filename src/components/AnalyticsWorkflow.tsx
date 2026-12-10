@@ -2,7 +2,7 @@ import { workflowSteps } from '../data/portfolioData';
 
 export default function AnalyticsWorkflow() {
   return (
-    <section className="py-14 px-4 sm:px-6 lg:px-8" style={{ background: 'var(--bg-secondary)' }}>
+    <section className="py-14 px-4 sm:px-6 lg:px-8 section-workflow">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-10">
           <h2 className="section-title">How I Work With Data</h2>
@@ -15,14 +15,10 @@ export default function AnalyticsWorkflow() {
           {workflowSteps.map((step, index) => (
             <div
               key={step.step}
-              className="card p-5 relative"
-              style={{
-                borderTop: index < 4 ? '3px solid var(--accent)' : undefined,
-              }}
+              className={`card p-5 relative workflow-card ${index < 4 ? 'workflow-card--top' : ''}`}
             >
               <span
-                className="text-3xl font-bold mb-3 block"
-                style={{ color: 'var(--accent)', opacity: 0.3 }}
+                className="text-3xl font-bold mb-3 block workflow-step-num"
               >
                 {step.step}
               </span>

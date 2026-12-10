@@ -29,20 +29,9 @@ export default function AdditionalProjects() {
             <button
               key={cat.id}
               onClick={() => setActiveFilter(cat.id)}
-              className="px-4 py-2 text-sm font-medium rounded-full transition-all duration-200"
-              style={{
-                background:
-                  activeFilter === cat.id
-                    ? 'var(--accent)'
-                    : 'var(--bg-card)',
-                color:
-                  activeFilter === cat.id
-                    ? '#0a0f1e'
-                    : 'var(--text-secondary)',
-                border: `1px solid ${
-                  activeFilter === cat.id ? 'var(--accent)' : 'var(--border)'
-                }`,
-              }}
+              className={`px-4 py-2 text-sm font-medium rounded-full transition-all duration-200 filter-pill ${
+                activeFilter === cat.id ? 'filter-pill--active' : ''
+              }`}
             >
               {cat.label}
             </button>
@@ -57,12 +46,7 @@ export default function AdditionalProjects() {
           {activeFilter !== 'all' && (
             <button
               onClick={() => setActiveFilter('all')}
-              className="text-xs font-medium px-3 py-1.5 rounded-full transition-colors"
-              style={{
-                background: 'var(--bg-card)',
-                color: 'var(--accent)',
-                border: '1px solid var(--accent)',
-              }}
+              className="text-xs font-medium px-3 py-1.5 rounded-full transition-colors filter-reset-btn"
             >
               Reset filter
             </button>
@@ -75,8 +59,7 @@ export default function AdditionalProjects() {
             <div key={project.id} className="card overflow-hidden">
               {project.screenshot && (
                 <div
-                  className="h-36 overflow-hidden"
-                  style={{ borderBottom: '1px solid var(--border)' }}
+                  className="h-36 overflow-hidden project-media-frame"
                 >
                   <img
                     src={project.screenshot}

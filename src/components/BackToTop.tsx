@@ -20,11 +20,7 @@ export default function BackToTop() {
   return (
     <button
       onClick={scrollToTop}
-      className="fixed bottom-6 right-6 z-30 p-3 rounded-full shadow-lg transition-all duration-300 hover:scale-110"
-      style={{
-        background: 'var(--accent)',
-        color: '#0a0f1e',
-      }}
+      className="fixed bottom-6 right-6 z-30 p-3 rounded-full shadow-lg transition-all duration-300 hover:scale-110 back-to-top-btn"
       aria-label="Back to top"
     >
       <svg

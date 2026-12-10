@@ -26,7 +26,7 @@ const categoryIcons: Record<string, ReactElement> = {
 
 export default function BusinessQuestions() {
   return (
-    <section className="py-14 px-4 sm:px-6 lg:px-8">
+    <section className="py-14 px-4 sm:px-6 lg:px-8 section-alt-light">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-10">
           <h2 className="section-title">Business Questions I Can Answer</h2>
@@ -37,11 +37,10 @@ export default function BusinessQuestions() {
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {businessQuestionCategories.map((cat) => (
-            <div key={cat.title} className="card p-5">
+            <div key={cat.title} className="card p-5 bi-panel-card">
               <div className="flex items-center gap-2.5 mb-4">
                 <span
-                  className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0"
-                  style={{ background: 'rgba(34, 211, 238, 0.1)', color: 'var(--accent)' }}
+                  className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 icon-box"
                 >
                   {categoryIcons[cat.title]}
                 </span>
@@ -60,8 +59,7 @@ export default function BusinessQuestions() {
                     style={{ color: 'var(--text-secondary)' }}
                   >
                     <span
-                      className="mt-2 w-1 h-1 rounded-full flex-shrink-0"
-                      style={{ background: 'var(--accent)' }}
+                      className="mt-2 w-1 h-1 rounded-full flex-shrink-0 bi-dot"
                     />
                     {q}
                   </li>

@@ -14,11 +14,7 @@ export default function RecruiterSnapshot() {
     <section className="py-8 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto">
         <div
-          className="rounded-2xl p-6 sm:p-8"
-          style={{
-            background: 'var(--bg-secondary)',
-            border: '1px solid var(--border)',
-          }}
+          className="rounded-2xl p-6 sm:p-8 snapshot-container"
         >
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 mb-6">
             {snapshotItems.map((item) => (
@@ -40,15 +36,13 @@ export default function RecruiterSnapshot() {
           </div>
 
           <div
-            className="pt-6"
-            style={{ borderTop: '1px solid var(--border)' }}
+            className="pt-6 snapshot-divider"
           >
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6">
               {heroStats.map((metric) => (
-                <div key={metric.label} className="text-center">
+                <div key={metric.label} className="text-center snapshot-stat-tile">
                   <p
-                    className="text-2xl sm:text-3xl font-bold mb-1 break-words"
-                    style={{ color: 'var(--accent)' }}
+                    className="text-2xl sm:text-3xl font-bold mb-1 break-words snapshot-stat-value"
                   >
                     {metric.value}
                   </p>
@@ -65,13 +59,9 @@ export default function RecruiterSnapshot() {
 
           {/* Seeking status */}
           <div
-            className="mt-6 pt-4 text-center"
-            style={{ borderTop: '1px solid var(--border)' }}
+            className="mt-6 pt-4 text-center snapshot-status"
           >
-            <p
-              className="text-sm font-medium"
-              style={{ color: 'var(--accent)' }}
-            >
+            <p className="text-sm font-medium">
               Currently seeking Data Analyst and Business Analyst opportunities.
             </p>
           </div>

@@ -4,8 +4,7 @@ export default function ResumeSection() {
   return (
     <section
       id="resume"
-      className="py-14 px-4 sm:px-6 lg:px-8"
-      style={{ background: 'var(--bg-secondary)' }}
+      className="py-14 px-4 sm:px-6 lg:px-8 section-resume"
     >
       <div className="max-w-3xl mx-auto text-center">
         <h2 className="section-title">Resume</h2>

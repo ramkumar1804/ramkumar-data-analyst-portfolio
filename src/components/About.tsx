@@ -2,7 +2,7 @@ import { personalInfo, education } from '../data/portfolioData';
 
 export default function About() {
   return (
-    <section id="about" className="py-14 px-4 sm:px-6 lg:px-8">
+    <section id="about" className="py-14 px-4 sm:px-6 lg:px-8 section-alt-light">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-10">
           <h2 className="section-title">About Me</h2>
@@ -22,20 +22,15 @@ export default function About() {
           </div>
 
           <div className="md:col-span-2">
-            <div className="card p-6 text-center">
+            <div className="card p-6 text-center about-profile-card">
               <div
-                className="w-20 h-20 rounded-full mx-auto mb-4 flex items-center justify-center text-2xl font-bold"
-                style={{
-                  background: 'linear-gradient(135deg, var(--accent), #818cf8)',
-                  color: '#0a0f1e',
-                }}
+                className="w-20 h-20 rounded-full mx-auto mb-4 flex items-center justify-center text-2xl font-bold about-avatar"
               >
                 RS
               </div>
               <h3 className="text-xl font-bold mb-1">{personalInfo.name}</h3>
               <p
-                className="text-sm font-medium mb-3"
-                style={{ color: 'var(--accent)' }}
+                className="text-sm font-medium mb-3 accent-text"
               >
                 {personalInfo.title}
               </p>
@@ -69,10 +64,9 @@ export default function About() {
               </div>
 
               <div
-                className="mt-4 pt-4 text-sm font-medium"
+                className="mt-4 pt-4 text-sm font-medium accent-text"
                 style={{
                   borderTop: '1px solid var(--border)',
-                  color: 'var(--accent)',
                 }}
               >
                 Open to Data Analyst and Business Analyst opportunities.

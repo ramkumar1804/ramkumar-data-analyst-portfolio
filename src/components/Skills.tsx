@@ -55,8 +55,7 @@ export default function Skills() {
             <div key={category.title} className="card p-5">
               <div className="flex items-center gap-3 mb-4">
                 <span
-                  className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0"
-                  style={{ background: 'rgba(34, 211, 238, 0.1)', color: 'var(--accent)' }}
+                  className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 icon-box"
                 >
                   {iconMap[category.icon] || iconMap.search}
                 </span>

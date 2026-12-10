@@ -3,11 +3,7 @@ import { personalInfo } from '../data/portfolioData';
 export default function Footer() {
   return (
     <footer
-      className="py-8 px-4 sm:px-6 lg:px-8"
-      style={{
-        background: 'var(--bg-secondary)',
-        borderTop: '1px solid var(--border)',
-      }}
+      className="py-8 px-4 sm:px-6 lg:px-8 site-footer"
     >
       <div className="max-w-6xl mx-auto">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -31,8 +27,7 @@ export default function Footer() {
               href={personalInfo.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="transition-colors hover:opacity-80"
-              style={{ color: 'var(--text-secondary)' }}
+              className="transition-colors hover:opacity-80 site-footer-icon"
               aria-label="GitHub"
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
@@ -43,8 +38,7 @@ export default function Footer() {
               href={personalInfo.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="transition-colors hover:opacity-80"
-              style={{ color: 'var(--text-secondary)' }}
+              className="transition-colors hover:opacity-80 site-footer-icon"
               aria-label="LinkedIn"
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
@@ -53,8 +47,7 @@ export default function Footer() {
             </a>
             <a
               href={`mailto:${personalInfo.email}`}
-              className="transition-colors hover:opacity-80"
-              style={{ color: 'var(--text-secondary)' }}
+              className="transition-colors hover:opacity-80 site-footer-icon"
               aria-label="Email"
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

@@ -5,7 +5,7 @@ export default function Certifications() {
   const additional = certificates.filter((c) => !c.isFeatured);
 
   return (
-    <section id="certifications" className="py-14 px-4 sm:px-6 lg:px-8">
+    <section id="certifications" className="py-14 px-4 sm:px-6 lg:px-8 section-alt-light">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-12">
           <h2 className="section-title">Certifications</h2>
@@ -21,19 +21,15 @@ export default function Certifications() {
             className="text-lg font-semibold mb-6 flex items-center gap-2"
             style={{ color: 'var(--text-primary)' }}
           >
-            <span style={{ color: 'var(--accent)' }}>★</span> Featured
+            <span className="accent-text">★</span> Featured
             Certifications
           </h3>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {featured.map((cert) => (
-              <div key={cert.id} className="card p-5">
+              <div key={cert.id} className="card p-5 cert-featured-card">
                 <div className="flex items-start justify-between mb-3">
                   <div
-                    className="w-10 h-10 rounded-lg flex items-center justify-center text-lg"
-                    style={{
-                      background: 'rgba(34, 211, 238, 0.1)',
-                      color: 'var(--accent)',
-                    }}
+                    className="w-10 h-10 rounded-lg flex items-center justify-center text-lg icon-box"
                   >
                     🏆
                   </div>
@@ -90,7 +86,7 @@ export default function Certifications() {
             {additional.map((cert) => (
               <div
                 key={cert.id}
-                className="card p-4 flex items-center justify-between"
+                className="card p-4 flex items-center justify-between cert-additional-card"
               >
                 <div>
                   <h4
@@ -110,8 +106,7 @@ export default function Certifications() {
                   href={cert.file}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm font-medium flex-shrink-0 ml-3"
-                  style={{ color: 'var(--accent)' }}
+                  className="text-sm font-medium flex-shrink-0 ml-3 accent-text"
                   aria-label={`View ${cert.title} certificate`}
                 >
                   View →
